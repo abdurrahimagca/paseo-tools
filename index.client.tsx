@@ -1,3 +1,4 @@
+import { installAdaptiveTheme } from "./client/adaptive-theme";
 import { installSketch } from "./client/sketch";
 import { registerChat } from "./client/chat";
 import { type PluginClientContext, type PluginNewWorkspaceItemProps, type ProjectRef, useProject, useProjects, useNewWorkspace, useSettings } from "@getpaseo/plugin/client";
@@ -56,6 +57,7 @@ function MultiRepoToggleFor({ projectRef, theme, layout }: { projectRef: Project
 }
 
 export default function contribute(client: PluginClientContext) {
+  const removeAdaptiveTheme = installAdaptiveTheme(client);
   registerChat(client);
   const removeSketch = installSketch(client);
   client.addComposerItem({ id: "composer-summary", Component: ComposerSummary });
@@ -90,5 +92,5 @@ export default function contribute(client: PluginClientContext) {
     onSelect: ({ openSettings }) => openSettings("settings"),
   });
   const removeStyles = installDesktopStyles();
-  return () => { removeSketch(); removeStyles(); };
+  return () => { removeAdaptiveTheme(); removeSketch(); removeStyles(); };
 }

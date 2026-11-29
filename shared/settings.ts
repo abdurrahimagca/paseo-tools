@@ -1,4 +1,5 @@
 import { defineSettings } from "@getpaseo/plugin";
+import { appearanceChoices } from "./appearance";
 import { z } from "zod";
 
 export const PLUGIN_ID = "paseo-worktrees";
@@ -31,6 +32,7 @@ export const worktreeSettings = defineSettings({
   scope: "host",
   version: 1,
   schema: z.object({
+    appearance: appearanceChoices.prefault({}),
     projectsRoot: z.string().default(""),
     projects: z.record(z.string(), ProjectSettingsSchema).default({}),
     /** Global worktree folder. Empty keeps Paseo's own location for single-repo projects. */

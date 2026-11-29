@@ -1,5 +1,7 @@
 # Paseo Tools
 
+For app-wide automatic theme switching, select **Paseo Tools · Follow system** in **Settings → Appearance**. In **Settings → Plugins → Paseo Tools**, choose **Paper** or **Porcelain** for light mode and **Charcoal** or **Midnight** for dark mode, then select **Save**. The host stores the pair, and each client follows its device’s appearance.
+
 Open **New multi-repo workspace** in the Command Center, choose a folder project and enter a branch. The plugin prepares a checkout for each repo, links shared project files, copies ignored files selected by each repo’s `.worktreeinclude`, and opens one workspace. **Show repos** displays branches, upstream status, changed files and diffs across the workspace.
 
 Under **Settings → Plugins → Paseo Tools**, set the default projects root for the project-folder builder and a separate worktrees root. Each project can override its worktrees location. The builder links existing source repositories and accepts a project name or absolute destination. Register the resulting folder as a Paseo project. Native single-repo worktrees use the same location settings.

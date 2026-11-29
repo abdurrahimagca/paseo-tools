@@ -1,3 +1,4 @@
+import { lightTheme, darkTheme } from "../shared/appearance";
 import { type PluginSurfaceProps, useProject, useProjects, useRpc, useSettings } from "@getpaseo/plugin/client";
 import {
   SettingsAction,
@@ -117,6 +118,17 @@ export function SettingsScreen({ theme }: PluginSurfaceProps) {
           onName={(id, label, kind) => setProjectNames((prev) => (prev[id]?.label === label ? prev : { ...prev, [id]: { label, kind } }))}
         />
       ))}
+
+      <SettingsSection title="Appearance" info="Select Paseo Tools · Follow system in Settings → Appearance, then save your light and dark choices here.">
+        <SettingsCard>
+          <SettingsSelect label="Light theme" value={draft.appearance.light}
+            options={lightTheme.options.map(value => ({ value, label: value }))}
+            onValueChange={light => setDraft({ ...draft, appearance: { ...draft.appearance, light } })} />
+          <SettingsSelect label="Dark theme" value={draft.appearance.dark}
+            options={darkTheme.options.map(value => ({ value, label: value }))}
+            onValueChange={dark => setDraft({ ...draft, appearance: { ...draft.appearance, dark } })} />
+        </SettingsCard>
+      </SettingsSection>
 
       <SettingsSection title="Worktrees" info="Where new worktrees go. Use ~/ for your home folder.">
         <SettingsCard>

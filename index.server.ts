@@ -1,3 +1,4 @@
+import { appearanceChanges } from "./shared/appearance";
 import { saveSketchRpc, strokeSvg } from "./shared/native-sketch";
 import { withPreviewPage } from "./server/preview-page";
 import { randomUUID } from "node:crypto";
@@ -114,6 +115,23 @@ export default function contribute(server: PluginServerContext) {
   server.handle(plantumlRpc, ({ source }) => renderDiagram("PlantUML", source));
   server.handle(mermaidRpc, ({ source }) => renderDiagram("Mermaid", source));
   const settings = server.registerSettings(worktreeSettings);
+
+  server.handle(appearanceChanges, async (_, { push, signal }) => {
+    if (signal.aborted) return;
+    const stopped = new Promise<void>(resolve => signal.addEventListener("abort", () => resolve(), { once: true }));
+    let changed = false;
+    const unsubscribe = settings.subscribe(state => {
+      changed = true;
+      if (state.status === "ready") return push(state.values.appearance);
+    });
+    try {
+      const initial = await settings.read();
+      if (!changed && !signal.aborted && initial.status === "ready") await push(initial.values.appearance);
+      await stopped;
+    } finally {
+      unsubscribe();
+    }
+  });
 
   async function currentSettings(): Promise<WorktreeSettings> {
     const state = await settings.read();
