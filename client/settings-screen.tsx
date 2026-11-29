@@ -1,4 +1,4 @@
-import { lightTheme, darkTheme } from "../shared/appearance";
+import { captureTheme, lightTheme, darkTheme } from "../shared/appearance";
 import { type PluginSurfaceProps, useProject, useProjects, useRpc, useSettings } from "@getpaseo/plugin/client";
 import {
   SettingsAction,
@@ -119,14 +119,26 @@ export function SettingsScreen({ theme }: PluginSurfaceProps) {
         />
       ))}
 
-      <SettingsSection title="Appearance" info="Select Paseo Tools · Follow system in Settings → Appearance, then save your light and dark choices here.">
+      <SettingsSection title="Appearance" info="To use a built-in or community theme, select it in Paseo’s Appearance settings first. Capture its colors below and save, then enable Paseo Tools · Follow system.">
         <SettingsCard>
-          <SettingsSelect label="Light theme" value={draft.appearance.light}
-            options={lightTheme.options.map(value => ({ value, label: value }))}
-            onValueChange={light => setDraft({ ...draft, appearance: { ...draft.appearance, light } })} />
-          <SettingsSelect label="Dark theme" value={draft.appearance.dark}
-            options={darkTheme.options.map(value => ({ value, label: value }))}
-            onValueChange={dark => setDraft({ ...draft, appearance: { ...draft.appearance, dark } })} />
+          {(["light", "dark"] as const).map(mode => {
+            const choice = draft.appearance[mode];
+            const presets = mode === "light" ? lightTheme : darkTheme;
+            const options = presets.options.map(value => ({ value: String(value), label: String(value) }));
+            if (typeof choice !== "string") options.push({ value: "saved", label: "Saved colors (" + choice.background + ")" });
+            options.push({ value: "capture", label: "Use current Paseo colors" });
+            return <SettingsSelect key={mode} label={mode === "light" ? "Light theme" : "Dark theme"}
+              value={typeof choice === "string" ? choice : "saved"} options={options}
+              onValueChange={value => {
+                if (value === "saved") return;
+                const result = value === "capture" ? captureTheme(theme) : presets.safeParse(value);
+                if (!result.success) {
+                  toast.show("Could not capture this theme’s colors.", { variant: "error" });
+                  return;
+                }
+                setDraft({ ...draft, appearance: { ...draft.appearance, [mode]: result.data } });
+              }} />;
+          })}
         </SettingsCard>
       </SettingsSection>
 

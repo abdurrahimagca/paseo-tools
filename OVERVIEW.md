@@ -1,6 +1,6 @@
 # Paseo Tools
 
-For app-wide automatic theme switching, select **Paseo Tools · Follow system** in **Settings → Appearance**. In **Settings → Plugins → Paseo Tools**, choose **Paper** or **Porcelain** for light mode and **Charcoal** or **Midnight** for dark mode, then select **Save**. The host stores the pair, and each client follows its device’s appearance.
+To pair a built-in or installed community theme with a system appearance, select that theme in **Settings → Appearance**. In **Settings → Plugins → Paseo Tools**, choose **Use current Paseo colors** in the **Light theme** or **Dark theme** picker and save. Repeat for the other mode if desired, then select **Paseo Tools · Follow system** in Appearance. Each slot stores the main palette colors exposed by Paseo. Capture the colors again to pick up changes from the original theme. You can also choose a preset in either slot.
 
 Open **New multi-repo workspace** in the Command Center, choose a folder project and enter a branch. The plugin prepares a checkout for each repo, links shared project files, copies ignored files selected by each repo’s `.worktreeinclude`, and opens one workspace. **Show repos** displays branches, upstream status, changed files and diffs across the workspace.
 

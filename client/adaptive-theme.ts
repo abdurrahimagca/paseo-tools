@@ -26,19 +26,21 @@ export function installAdaptiveTheme(client: PluginClientContext) {
   const media = typeof window !== "undefined" && typeof window.matchMedia === "function"
     ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   let choices = appearanceChoices.parse({});
-  let current: keyof typeof palettes | undefined;
+  let current: string | undefined;
   let remove: (() => void) | undefined;
 
   function refresh() {
     const dark = media ? media.matches : Appearance?.getColorScheme() === "dark";
     const appearance = dark ? "dark" : "light";
     const palette = choices[appearance];
-    if (palette === current) return;
+    const colors = typeof palette === "string" ? palettes[palette] : palette;
+    const key = JSON.stringify([appearance, colors]);
+    if (key === current) return;
     remove?.();
     remove = client.addTheme({
-      id: "system-pair", name: "Paseo Tools · Follow system", appearance, colors: palettes[palette],
+      id: "system-pair", name: "Paseo Tools · Follow system", appearance, colors,
     });
-    current = palette;
+    current = key;
   }
 
   refresh();
