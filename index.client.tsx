@@ -4,6 +4,7 @@ import { registerChat } from "./client/chat";
 import { type PluginClientContext, type PluginNewWorkspaceItemProps, type ProjectRef, useProject, useProjects, useNewWorkspace, useSettings } from "@getpaseo/plugin/client";
 import { useEffect, useRef } from "react";
 import { Toggle, useToast } from "@getpaseo/plugin/client/ui";
+import { QuoteSelection } from "./client/quote-selection";
 import { ComposerSummary } from "./client/composer-summary";
 import { installDesktopStyles } from "./client/desktop-styles";
 import { MultiRepoScreen } from "./client/multi-repo-screen";
@@ -60,6 +61,7 @@ export default function contribute(client: PluginClientContext) {
   const removeAdaptiveTheme = installAdaptiveTheme(client);
   registerChat(client);
   const removeSketch = installSketch(client);
+  client.addComposerItem({ id: "quote-selection", Component: QuoteSelection });
   client.addComposerItem({ id: "composer-summary", Component: ComposerSummary });
   client.addSettingsScreen({ id: "settings", title: "Paseo Tools", icon: "FolderCog", Component: SettingsScreen });
   client.addScreen({ id: "multi-repo", title: "New multi-repo workspace", Component: MultiRepoScreen });

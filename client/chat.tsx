@@ -11,6 +11,7 @@ import { htmlFileRpc } from "../shared/rpc";
 import { htmlFrame, mathMarkup } from "./web";
 
 const schema = z.object({
+  assistant: z.boolean().optional(),
   parts: z.array(z.object({ kind: z.enum(["markdown", "rich", "equation", "plantuml", "mermaid", "html", "htmlFile", "prose"]), source: z.string() })),
 });
 
@@ -98,7 +99,7 @@ function LinkedHtml({ agentId, hostId, path, color }: { agentId: string; hostId:
 }
 
 function ChatMessage({ item, theme, agentId, host }: PluginTimelineItemProps<z.output<typeof schema>>) {
-  return <View style={{ gap: 6, minWidth: 0 }}>{item.data.parts.map((part, index) =>
+  return <View testID={item.data.assistant ? "paseo-tools-assistant-message" : undefined} style={{ gap: 6, minWidth: 0 }}>{item.data.parts.map((part, index) =>
     part.kind === "htmlFile"
       ? Platform.OS === "web" && <LinkedHtml key={`${index}-${part.source}`} agentId={agentId} hostId={host.id} path={part.source} color={theme.colors.foreground} />
       : <Preview key={`${index}-${part.kind}`} part={part} color={theme.colors.foreground} />
@@ -109,7 +110,7 @@ export function registerChat(client: PluginClientContext) {
   const kind = "rich-chat";
   function transform({ item }: { item: { type: string; text: string } }) {
     const parts = chatParts(item.text, item.type === "user_message");
-    if (parts) return { items: [{ type: "plugin" as const, kind, version: 1, data: { parts } }] };
+    if (parts) return { items: [{ type: "plugin" as const, kind, version: 1, data: { parts, assistant: item.type === "assistant_message" } }] };
   }
   client.addTimelineTransformer({ id: "rich-assistant", query: { itemType: "assistant_message" }, transform });
   client.addTimelineTransformer({ id: "rich-user", query: { itemType: "user_message" }, transform });
