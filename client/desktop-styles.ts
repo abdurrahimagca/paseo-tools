@@ -220,6 +220,13 @@ body:has(> .paseo-tools-sketch-dialog[open]) #root * {
     margin-inline-start: 46px;
   }
 
+  /* The host's full-width callout slot must also fit beside the icon rail. */
+  div:has(> [data-testid="sidebar-nav-scroll"][data-window-content]) > [data-testid="sidebar-nav-separator"] ~ div:not([data-testid]):has([role="alert"]) {
+    width: auto;
+    min-width: 0;
+    align-self: stretch;
+  }
+
   div:has(> [data-testid="sidebar-nav-scroll"][data-window-content]) > [data-testid="sidebar-nav-scroll"] [role="button"] {
     width: 32px;
     height: 32px;
