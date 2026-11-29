@@ -1,0 +1,9 @@
+{
+  "id": "paseo-worktrees",
+  "name": "Paseo Tools",
+  "media": [],
+  "build": [["npm", "ci", "--omit=dev"], ["npm", "run", "build:editor"]],
+  "requirements": {
+    "paseo": ">=0.17.5"
+  }
+}
